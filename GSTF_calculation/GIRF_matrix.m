@@ -62,12 +62,12 @@ classdef GIRF_matrix < handle
             disp('calcH_matrix_Tikhonov...');
             
             % Prepare regularization matrix
-            R = eye(size(inputMatrix,2)); % identity matrix
+            R = speye(size(inputMatrix,2)); % identity matrix
             % Using the identity matrix for the Tikhonov regularization favors the solution with the smalles norm.
             % Optionally, setting alpha != 0 introduces an exponential weighting into the regularization (not frequency-dependent).
-            R(1:obj.lengthH,1:obj.lengthH) = exp(alpha*obj.t_axis.') .* R(1:obj.lengthH,1:obj.lengthH);
+            R(1:obj.lengthH,1:obj.lengthH) = spdiags(exp(alpha*obj.t_axis.'), 0, obj.lengthH, obj.lengthH);
             b = zeros(size(inputMatrix,2), size(outputMatrix,2));
-            H = sparse([inputMatrix; lambda*R])\[outputMatrix; b]; % [lengthH + 1, channels]
+            H = [sparse(inputMatrix); lambda*R]\[outputMatrix; b]; % [lengthH + 1, channels]
             % https://www.math.uni-frankfurt.de/~harrach/talks/2014Bangalore_Lecture2.pdf
             
             obj.girf = H(1:end-1,:); % GIRF is contained in all but the last row
