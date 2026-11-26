@@ -173,6 +173,9 @@ t_toc_2 = toc(t_tic_2);
 %% Save GIRFs %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 if doSaveGIRFs
     save([path2save,name2save],'H_combined','lambda','alpha_array','H_LF','H_HF','H_fft','dts_out','corr_delay','omega_0');
+    gstf = H_combined.gstf;
+    f_axis = H_combined.f_axis;
+    save([path2save,strcat('gstf_',ax_name)], 'gstf', 'f_axis');
     disp('Saved results.');
 else
     disp('Results were not saved.');
